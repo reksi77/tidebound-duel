@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Duel — drag the sea, sink Captain Vessa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="table">
+  <header>
+    <div class="fighter rival">
+      <div class="fighter-name">⚓ Captain Vessa <span class="life-num" id="rival-life">30</span></div>
+      <div class="life-track"><div class="life-fill rival-fill" id="rival-life-bar"></div></div>
+    </div>
+    <div class="header-mid">
+      <div class="game-title">TIDEBOUND DUEL</div>
+      <div class="header-sub"><span id="turn">Turn 1</span> · <span id="score">Score 0</span></div>
+    </div>
+    <div class="fighter player">
+      <div class="fighter-name">You, the Tidecaller <span class="life-num" id="player-life">30</span></div>
+      <div class="life-track"><div class="life-fill player-fill" id="player-life-bar"></div></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="arena">
+      <div id="rival-hand" aria-label="Captain Vessa's hand"></div>
+      <div id="intent-hint"></div>
+
+      <div id="tide-wrap">
+        <span class="tide-side you">◀ YOUR SEA</span>
+        <div id="tide-track"><div id="tide-marker">▼</div><div id="tide-zero"></div></div>
+        <span class="tide-side her">HER SEA ▶</span>
+      </div>
+      <div id="tide-label">TIDE 0 — calm sea</div>
+
+      <div id="clash"></div>
+      <div id="player-hand" aria-label="Your hand"></div>
+    </section>
+
+    <aside id="sidebar">
+      <div class="panel">
+        <div id="ink">Ink ●●●○○○</div>
+        <div id="deck-count">Deck 30</div>
+        <div id="streak"></div>
+      </div>
+      <div class="panel buttons">
+        <button id="play-btn">▶ Play card (Enter)</button>
+        <button id="mulligan-btn">↻ Mulligan selected (D)</button>
+        <button id="restart-btn">⟲ New duel (R)</button>
+        <button id="mute-btn">♪ Sound on (M)</button>
+      </div>
+      <div class="panel how">
+        <b>How the tide works</b>
+        <div>● Shell beats ■ Wave beats ◆ Lantern beats ▲ Anchor beats ● Shell (+2).</div>
+        <div>Every card drags the tide ◀▶. Win with the tide on your side for bonus damage; flip it across zero for +3.</div>
+        <div>Equal strength = CLASH: steal 2 life, draw a card.</div>
+      </div>
+      <div class="panel"><b>Captain's log</b><div id="log"></div></div>
+    </aside>
+  </main>
+
+  <div id="overlay" class="hidden"></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
